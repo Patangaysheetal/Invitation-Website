@@ -8,14 +8,14 @@ window.INVITE_CONFIG = {
   photoWallUrl: "",
 
   // 2) The couple artwork shown when the curtain opens.
-  coupleImage: "assets/couple.jpg",
+  coupleImage: "couple.jpg",
 
   // 3) Optional venue photos for the Venue chapter (photos you own or have permission to use).
-  //    Put the files in the assets folder and list them, e.g.
-  //    venuePhotos: ["assets/venue-1.jpg", "assets/venue-2.jpg"],
+  //    Upload the files next to index.html and list them, e.g.
+  //    venuePhotos: ["venue-1.jpg", "venue-2.jpg"],
   venuePhotos: [],
 
   // 4) Optional: the public link to this site, e.g.
   //    "https://your-username.github.io/varsha-vinay/". Used in the calendar invite.
-  siteUrl: ""
+  siteUrl: "https://patangaysheetal.github.io/Invitation-Website/"
 };
