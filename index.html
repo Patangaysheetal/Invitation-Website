@@ -177,7 +177,7 @@
 
   /* --- 1 · couple --- */
   .s1{gap:0}
-  .portrait{position:relative;width:min(250px,58vw);aspect-ratio:3/4;margin-bottom:6px;cursor:pointer;-webkit-tap-highlight-color:transparent;perspective:900px}
+  .portrait{position:relative;width:min(236px,55vw);aspect-ratio:3/4;margin-bottom:6px;cursor:pointer;-webkit-tap-highlight-color:transparent;perspective:900px}
   .portrait .frame-in{position:absolute;inset:0;border-radius:999px 999px 18px 18px;overflow:hidden;
     box-shadow:0 0 0 5px #FFFDF8,0 0 0 6px var(--brass),0 0 0 11px rgba(255,253,248,.7),0 0 0 12px rgba(184,154,99,.35),0 28px 60px rgba(47,74,53,.22);
     transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--ease-silk)}
@@ -188,7 +188,7 @@
   @keyframes shine{to{transform:translateX(120%)}}
   .portrait .fl{position:absolute;bottom:-26px;width:46%;z-index:2;pointer-events:none}
   .portrait .fl.a{left:-22%}.portrait .fl.b{right:-22%}
-  .s1 .invocation{margin:16px 0 0;font-size:16px;color:var(--brass-ink)}
+  .s1 .invocation{margin:4px 0 0;font-size:16px;color:var(--brass-ink)}
   .lockup{margin:4px 0 0;display:inline-grid;grid-template-columns:auto auto;align-items:center;line-height:1;font-weight:400}
   .lockup .v{grid-row:1/3;font-family:var(--f-serif);font-style:italic;font-weight:300;font-size:clamp(100px,27vw,150px);line-height:.78;color:var(--brass-2)}
   .lockup .t,.lockup .b{font-family:var(--f-script);font-size:clamp(36px,9.6vw,52px);color:var(--green-800);white-space:nowrap}
@@ -235,6 +235,16 @@
   [data-revealed] .post > *{animation:rise 1s var(--ease-silk) both}
   [data-revealed] .post > :nth-child(2){animation-delay:.25s}[data-revealed] .post > :nth-child(3){animation-delay:.5s}[data-revealed] .post > :nth-child(4){animation-delay:.75s}
 
+  /* Vinayakudu line art */
+  .g-wrap{display:flex;justify-content:center}
+  .gline{display:block;overflow:visible}
+  .g-draw .g-lines path{stroke-dasharray:1;stroke-dashoffset:1}
+  [data-lit] .g-draw .g-lines path{animation:gdraw 2.8s cubic-bezier(.45,.05,.3,1) .35s forwards}
+  @keyframes gdraw{to{stroke-dashoffset:0}}
+  .g-draw .g-dots,.g-draw .g-jewels{opacity:0;transition:opacity 1s ease}
+  [data-lit] .g-draw .g-dots,[data-lit] .g-draw .g-jewels{opacity:1;transition-delay:2.6s}
+  @media (prefers-reduced-motion:reduce){.g-draw .g-lines path{stroke-dashoffset:0}}
+  .intro-foot .g-wrap{margin-bottom:6px}
   /* --- 2+3 · blessing then families (one chapter) --- */
   .bwrap{gap:22px}
   .lit-post,.fam,.uni-post{display:none;width:100%}
@@ -432,6 +442,7 @@
     .scene .h2{font-size:clamp(28px,5vh,40px)}
     .scene .eyebrow{margin-bottom:4px}
     .diya{width:140px;height:133px}
+    .g-draw{width:54px;height:71px}
     .bwrap .s2{padding:22px 26px}
     .bwrap .s2 .shloka{font-size:16px;margin-top:6px}
     .big-te{font-size:19px}
@@ -505,6 +516,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></p>
   </div>
   <div class="intro-foot">
+    <div class="g-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="14 14 172 228" width="40" height="53" class="gline" role="img" aria-label="Lord Vinayaka line art"><g class="g-lines" fill="none" stroke="#B08A3E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M84 60 C86 46 92 36 100 26 C108 36 114 46 116 60"/><path d="M80 62 Q100 54 120 62"/><path d="M88 50 Q100 45 112 50"/><path d="M93 47 C95 41 97 37 100 33 C103 37 105 41 107 47"/><path d="M80 62 C76 60 74 56 75 52"/><path d="M120 62 C124 60 126 56 125 52"/><path d="M80 62 C72 70 70 84 74 96"/><path d="M120 62 C128 70 130 84 126 96"/><path d="M74 74 C52 58 26 66 24 92 C22 116 40 132 62 128 C68 127 72 122 74 114"/><path d="M126 74 C148 58 174 66 176 92 C178 116 160 132 138 128 C132 127 128 122 126 114"/><path d="M62 86 C50 84 42 94 46 108"/><path d="M138 86 C150 84 158 94 154 108"/><path d="M86 88 Q91 92 96 88"/><path d="M104 88 Q109 92 114 88"/><path d="M94 98 C90 122 88 146 98 166 C108 186 134 184 136 164 C137 152 126 148 120 156"/><path d="M108 98 C110 118 108 138 113 152 C116 161 124 165 128 160"/><path d="M115 106 C124 107 130 112 132 121 C125 119 119 116 115 112"/><path d="M58 170 C68 198 92 208 100 226 C108 208 132 198 142 170"/><path d="M74 176 C80 192 92 200 100 210 C108 200 120 192 126 176"/></g><g class="g-dots" fill="#C9A25A"><circle cx="100" cy="22" r="2.6"/><circle cx="62" cy="140" r="2.4"/><circle cx="138" cy="140" r="2.4"/><circle cx="52" cy="160" r="2.2"/><circle cx="148" cy="160" r="2.2"/><circle cx="70" cy="196" r="2.2"/><circle cx="130" cy="196" r="2.2"/><circle cx="100" cy="234" r="2.6"/><circle cx="34" cy="104" r="2"/><circle cx="166" cy="104" r="2"/></g><g class="g-jewels"><path d="M100 66 C103 71 103 76 100 80 C97 76 97 71 100 66 Z" fill="#B4566A"/><circle cx="100" cy="51" r="3" fill="#B4566A"/><path d="M150 138 C156 144 157 152 150 157 C143 152 144 144 150 138 Z" fill="#B4566A"/><path d="M150 138 L150 132" stroke="#B08A3E" stroke-width="1.6" stroke-linecap="round"/><circle cx="84" cy="56" r="1.8" fill="#4E7049"/><circle cx="116" cy="56" r="1.8" fill="#4E7049"/></g></svg></div>
     <p class="inv" lang="te">॥ శ్రీ గణేశాయ నమః ॥</p>
     <p class="ttl">An invitation awaits you</p>
     <p class="ttl-te" lang="te">మీ కోసం ఒక ఆహ్వానం</p>
@@ -546,7 +558,8 @@
         <img class="fl b" src="florals-right.svg" alt="" aria-hidden="true">
       </div>
       <div class="s1-text">
-        <p class="invocation" lang="te">॥ శ్రీ గణేశాయ నమః ॥</p>
+        <div class="g-wrap" style="margin-top:14px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="14 14 172 228" width="32" height="42" class="gline" role="img" aria-label="Lord Vinayaka line art"><g class="g-lines" fill="none" stroke="#B08A3E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M84 60 C86 46 92 36 100 26 C108 36 114 46 116 60"/><path d="M80 62 Q100 54 120 62"/><path d="M88 50 Q100 45 112 50"/><path d="M93 47 C95 41 97 37 100 33 C103 37 105 41 107 47"/><path d="M80 62 C76 60 74 56 75 52"/><path d="M120 62 C124 60 126 56 125 52"/><path d="M80 62 C72 70 70 84 74 96"/><path d="M120 62 C128 70 130 84 126 96"/><path d="M74 74 C52 58 26 66 24 92 C22 116 40 132 62 128 C68 127 72 122 74 114"/><path d="M126 74 C148 58 174 66 176 92 C178 116 160 132 138 128 C132 127 128 122 126 114"/><path d="M62 86 C50 84 42 94 46 108"/><path d="M138 86 C150 84 158 94 154 108"/><path d="M86 88 Q91 92 96 88"/><path d="M104 88 Q109 92 114 88"/><path d="M94 98 C90 122 88 146 98 166 C108 186 134 184 136 164 C137 152 126 148 120 156"/><path d="M108 98 C110 118 108 138 113 152 C116 161 124 165 128 160"/><path d="M115 106 C124 107 130 112 132 121 C125 119 119 116 115 112"/><path d="M58 170 C68 198 92 208 100 226 C108 208 132 198 142 170"/><path d="M74 176 C80 192 92 200 100 210 C108 200 120 192 126 176"/></g><g class="g-dots" fill="#C9A25A"><circle cx="100" cy="22" r="2.6"/><circle cx="62" cy="140" r="2.4"/><circle cx="138" cy="140" r="2.4"/><circle cx="52" cy="160" r="2.2"/><circle cx="148" cy="160" r="2.2"/><circle cx="70" cy="196" r="2.2"/><circle cx="130" cy="196" r="2.2"/><circle cx="100" cy="234" r="2.6"/><circle cx="34" cy="104" r="2"/><circle cx="166" cy="104" r="2"/></g><g class="g-jewels"><path d="M100 66 C103 71 103 76 100 80 C97 76 97 71 100 66 Z" fill="#B4566A"/><circle cx="100" cy="51" r="3" fill="#B4566A"/><path d="M150 138 C156 144 157 152 150 157 C143 152 144 144 150 138 Z" fill="#B4566A"/><path d="M150 138 L150 132" stroke="#B08A3E" stroke-width="1.6" stroke-linecap="round"/><circle cx="84" cy="56" r="1.8" fill="#4E7049"/><circle cx="116" cy="56" r="1.8" fill="#4E7049"/></g></svg></div>
+        <p class="invocation" lang="te" style="margin-top:4px">॥ శ్రీ గణేశాయ నమః ॥</p>
         <p class="eyebrow en" style="margin:10px 0 0">The engagement of</p>
         <p class="eyebrow te" lang="te" style="margin:10px 0 0">నిశ్చితార్థ మహోత్సవం</p>
         <h1 class="lockup" aria-label="Varsha and Vinay"><span class="v" aria-hidden="true">V</span><span class="t" aria-hidden="true">arsha</span><span class="b" aria-hidden="true">inay</span></h1>
@@ -595,6 +608,7 @@
         <p class="hint-line lit-pre en"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6M13 10a2 2 0 0 1 4 0v3a6 6 0 0 1-6 6h-1a5 5 0 0 1-4.5-2.8L4 13a1.8 1.8 0 0 1 3-2l2 2"/></svg>Tap the lamp to light it</p>
         <p class="hint-line lit-pre te" lang="te">దీపం వెలిగించడానికి తాకండి</p>
         <div class="lit-post">
+          <div class="g-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="14 14 172 228" width="72" height="95" class="gline g-draw" role="img" aria-label="Lord Vinayaka line art"><g class="g-lines" fill="none" stroke="#B08A3E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M84 60 C86 46 92 36 100 26 C108 36 114 46 116 60" pathLength="1"/><path d="M80 62 Q100 54 120 62" pathLength="1"/><path d="M88 50 Q100 45 112 50" pathLength="1"/><path d="M93 47 C95 41 97 37 100 33 C103 37 105 41 107 47" pathLength="1"/><path d="M80 62 C76 60 74 56 75 52" pathLength="1"/><path d="M120 62 C124 60 126 56 125 52" pathLength="1"/><path d="M80 62 C72 70 70 84 74 96" pathLength="1"/><path d="M120 62 C128 70 130 84 126 96" pathLength="1"/><path d="M74 74 C52 58 26 66 24 92 C22 116 40 132 62 128 C68 127 72 122 74 114" pathLength="1"/><path d="M126 74 C148 58 174 66 176 92 C178 116 160 132 138 128 C132 127 128 122 126 114" pathLength="1"/><path d="M62 86 C50 84 42 94 46 108" pathLength="1"/><path d="M138 86 C150 84 158 94 154 108" pathLength="1"/><path d="M86 88 Q91 92 96 88" pathLength="1"/><path d="M104 88 Q109 92 114 88" pathLength="1"/><path d="M94 98 C90 122 88 146 98 166 C108 186 134 184 136 164 C137 152 126 148 120 156" pathLength="1"/><path d="M108 98 C110 118 108 138 113 152 C116 161 124 165 128 160" pathLength="1"/><path d="M115 106 C124 107 130 112 132 121 C125 119 119 116 115 112" pathLength="1"/><path d="M58 170 C68 198 92 208 100 226 C108 208 132 198 142 170" pathLength="1"/><path d="M74 176 C80 192 92 200 100 210 C108 200 120 192 126 176" pathLength="1"/></g><g class="g-dots" fill="#C9A25A"><circle cx="100" cy="22" r="2.6"/><circle cx="62" cy="140" r="2.4"/><circle cx="138" cy="140" r="2.4"/><circle cx="52" cy="160" r="2.2"/><circle cx="148" cy="160" r="2.2"/><circle cx="70" cy="196" r="2.2"/><circle cx="130" cy="196" r="2.2"/><circle cx="100" cy="234" r="2.6"/><circle cx="34" cy="104" r="2"/><circle cx="166" cy="104" r="2"/></g><g class="g-jewels"><path d="M100 66 C103 71 103 76 100 80 C97 76 97 71 100 66 Z" fill="#B4566A"/><circle cx="100" cy="51" r="3" fill="#B4566A"/><path d="M150 138 C156 144 157 152 150 157 C143 152 144 144 150 138 Z" fill="#B4566A"/><path d="M150 138 L150 132" stroke="#B08A3E" stroke-width="1.6" stroke-linecap="round"/><circle cx="84" cy="56" r="1.8" fill="#4E7049"/><circle cx="116" cy="56" r="1.8" fill="#4E7049"/></g></svg></div>
           <p class="big-te" lang="te">॥ శ్రీ గణేశాయ నమః ॥</p>
           <p class="shloka" lang="te">వక్రతుండ మహాకాయ సూర్యకోటి సమప్రభ&nbsp;।<br>నిర్విఘ్నం కురు మే దేవ సర్వకార్యేషు సర్వదా&nbsp;॥</p>
           <p class="meaning te" lang="te">వంకర తొండము, మహాకాయము కలిగి, కోటి సూర్యుల కాంతితో వెలిగే దేవా! మా పనులన్నింటిలో ఎల్లప్పుడూ విఘ్నాలు లేకుండా చేయుము.</p>
