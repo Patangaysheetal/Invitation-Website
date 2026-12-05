@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moments · Varsha &amp; Vinay · #ForeVVer</title>
+<meta name="description" content="The live photo wall for Varsha &amp; Vinay's engagement. Add your photos and see everyone else's.">
+<meta name="theme-color" content="#F6F1E7">
+<meta property="og:title" content="Varsha &amp; Vinay · Live photo wall · #ForeVVer">
+<meta property="og:description" content="Add the photos you take at the engagement — everyone can see them as they come in.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@400;500&family=Pinyon+Script&family=Tiro+Telugu:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script src="config.js"></script>
+<script src="assets/shared.js"></script>
+<style>
+  body{background:#F6EFE3}
+  .page{max-width:1080px;padding-top:40px}
+  .upload,.empty,.notify-card{background:rgba(255,254,251,.9)}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;padding-right:150px;min-height:72px}
+  .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--green-800);text-decoration:none;font-family:var(--f-sans);font-size:14px;letter-spacing:.06em}
+  .back svg{width:18px;height:18px}
+  .head{text-align:center;padding:28px 0 8px}
+  .mini{display:inline-grid;grid-template-columns:auto auto;align-items:center;line-height:1}
+  .mini .v{grid-row:1/3;font-family:var(--f-serif);font-style:italic;font-weight:300;font-size:96px;line-height:.78;color:var(--brass-2)}
+  .mini .t,.mini .b{font-family:var(--f-script);font-size:34px;color:var(--green-800)}
+  .mini .t{align-self:end;margin-left:-2px}.mini .b{align-self:start;margin-left:-24px}
+  .head h1{margin:22px 0 0}
+  .divider{margin-top:22px}
+
+  .upload{margin:34px auto 0;max-width:560px;padding:26px 22px;border-radius:26px;background:#FFFEFB;box-shadow:0 0 0 1px var(--beige),0 24px 50px rgba(47,74,53,.06)}
+  .drop{margin-top:16px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 16px;border-radius:20px;border:1.5px dashed var(--beige-2);
+    background:var(--pearl);text-align:center;transition:border-color .3s,background .3s}
+  .drop.over{border-color:var(--green-600);background:var(--green-100)}
+  .drop p{margin:0;font-size:17px;color:var(--ink-soft)}
+  .drop p.te{font-size:15px}
+  .drop .btn{min-height:54px}
+  input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .queue{display:grid;gap:8px;margin-top:14px}
+  .qi{display:flex;align-items:center;gap:12px;padding:8px;border-radius:14px;background:var(--pearl)}
+  .qi img{width:46px;height:46px;border-radius:10px;object-fit:cover;flex:none}
+  .qi .bar{flex:1;height:6px;border-radius:6px;background:var(--beige);overflow:hidden}
+  .qi .bar i{display:block;height:100%;width:0;background:var(--green-600);transition:width .4s var(--ease-silk)}
+  .qi .st{flex:none;width:88px;text-align:right;font-family:var(--f-sans);font-size:12px;color:var(--ink-soft)}
+  .qi.done .st{color:var(--green-800)} .qi.err .st{color:var(--rose-ink)}
+
+  .gallery-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:70px 0 18px;flex-wrap:wrap}
+  .gallery-head h2{margin:0}
+  .count{font-family:var(--f-sans);font-size:13px;letter-spacing:.14em;color:var(--brass-ink)}
+  .grid{columns:3 280px;column-gap:14px}
+  .tile{display:block;width:100%;margin:0 0 14px;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--pearl-2);cursor:zoom-in;break-inside:avoid;position:relative;
+    box-shadow:0 0 0 1px rgba(217,199,166,.5);opacity:0;transform:translateY(12px);animation:tileIn .9s var(--ease-silk) forwards}
+  @keyframes tileIn{to{opacity:1;transform:none}}
+  .tile img{width:100%;height:auto;display:block;transition:transform 1.2s var(--ease-silk)}
+  .tile:hover img{transform:scale(1.035)}
+  .tile .by{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;background:rgba(251,248,242,.88);font-family:var(--f-sans);font-size:12px;color:var(--green-800)}
+  .empty{padding:56px 20px;border-radius:24px;background:#FFFEFB;box-shadow:0 0 0 1px var(--beige);text-align:center;color:var(--ink-soft)}
+  .empty p{margin:8px 0 0}
+
+  dialog.lb{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(30,40,32,.94);color:var(--pearl)}
+  dialog.lb::backdrop{background:rgba(30,40,32,.94)}
+  .lb-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:64px 64px 84px}
+  .lb img{max-width:100%;max-height:100%;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+  .lb .cap{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-family:var(--f-sans);font-size:14px;letter-spacing:.06em}
+  .lb .cap a{color:var(--pearl);margin-left:14px}
+  .lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:0;background:rgba(251,248,242,.14);color:var(--pearl);cursor:pointer;display:grid;place-items:center}
+  .lb button:hover{background:rgba(251,248,242,.26)}
+  .lb button svg{width:22px;height:22px}
+  .lb .x{top:14px;right:14px}.lb .prev{left:12px;top:50%;margin-top:-24px}.lb .next{right:12px;top:50%;margin-top:-24px}
+  @media (max-width:600px){.lb-inner{padding:60px 10px 80px}.lb .prev,.lb .next{top:auto;bottom:14px;margin:0}.lb .prev{left:14px}.lb .next{right:14px}.top{padding-right:140px}}
+
+  .notify-wrap{max-width:620px;margin:0 auto}
+  .notify-card{margin:30px auto 0;max-width:460px;padding:28px 22px;border-radius:24px;background:#FFFEFB;box-shadow:0 0 0 1px var(--beige);display:grid;gap:16px;text-align:left}
+  .notify-card .btn{width:100%}
+  footer{padding:30px 0 70px;text-align:center;font-family:var(--f-sans);font-size:14px;letter-spacing:.2em;color:var(--brass-ink)}
+</style>
+</head>
+<body>
+<div class="bgx" aria-hidden="true"><div class="g"></div><div class="p"></div><img class="fl" src="assets/florals-left.svg" alt=""><img class="fr" src="assets/florals-right.svg" alt=""><div class="b"></div></div>
+<div class="side-leaf left" aria-hidden="true"><img src="assets/banana-leaf.svg" alt=""></div>
+<div class="side-leaf right" aria-hidden="true"><img src="assets/banana-leaf.svg" alt=""></div>
+<div class="lang-switch" role="group" aria-label="Language">
+  <button type="button" data-lang="en" aria-pressed="true">EN</button>
+  <button type="button" data-lang="te" aria-pressed="false" lang="te">తెలుగు</button>
+</div>
+
+<main class="page">
+  <div class="top">
+    <a class="back" href="index.html#couple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <span class="en">The invitation</span><span class="te" lang="te">ఆహ్వానం</span></a>
+  </div>
+
+  <header class="head">
+    <span class="mini" aria-hidden="true"><span class="v">V</span><span class="t">arsha</span><span class="b">inay</span></span>
+    <p class="eyebrow" style="margin-top:22px;text-transform:none;letter-spacing:.2em">#ForeVVer</p>
+    <h1 class="h2 en">Our moments, through your eyes</h1>
+    <h1 class="h2 te" lang="te">మీ కళ్లతో మా క్షణాలు</h1>
+    <p class="lede en">Add the photos you take at the engagement. They appear here for everyone at the celebration.</p>
+    <p class="lede te" lang="te">నిశ్చితార్థంలో మీరు తీసిన ఫోటోలను ఇక్కడ చేర్చండి. వేడుకకు వచ్చిన అందరూ ఇక్కడే చూడగలరు.</p>
+    <img class="divider" src="assets/kolam-band.svg" alt="">
+  </header>
+
+  <section class="upload" aria-labelledby="up-title">
+    <div id="previewBanner" class="preview-banner" hidden>
+      <span class="en">Preview mode — the photo wall isn’t connected yet, so photos only show on this device. (See README.md, step 2.)</span>
+      <span class="te" lang="te">ప్రివ్యూ మోడ్ — ఇంకా కనెక్ట్ చేయలేదు, కాబట్టి ఫోటోలు ఈ పరికరంలో మాత్రమే కనిపిస్తాయి.</span>
+    </div>
+    <h2 class="eyebrow" id="up-title" style="text-align:center;margin:0"><span class="en">Add your photos</span><span class="te" lang="te">మీ ఫోటోలు చేర్చండి</span></h2>
+    <div class="field" style="margin-top:18px">
+      <label for="guest"><span class="en">Your name (shown with your photos)</span><span class="te" lang="te">మీ పేరు (ఫోటోలతో పాటు కనిపిస్తుంది)</span></label>
+      <input class="input" id="guest" maxlength="60" autocomplete="name" data-ph-en="e.g. Priya &amp; family" data-ph-te="ఉదా. ప్రియ &amp; కుటుంబం" placeholder="e.g. Priya &amp; family">
+    </div>
+    <div class="drop" id="drop">
+      <svg width="40" height="40" viewBox="0 0 48 48" fill="none" stroke="#4E7049" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="14" width="34" height="24" rx="4"/><circle cx="24" cy="26" r="7"/><path d="M17 14l3-5h8l3 5"/></svg>
+      <label class="btn" for="files"><span class="en">Choose photos</span><span class="te" lang="te">ఫోటోలు ఎంచుకోండి</span></label>
+      <input type="file" id="files" accept="image/*" multiple>
+      <p class="en">or drop them here · up to 20 at a time</p>
+      <p class="te" lang="te">లేదా ఇక్కడ వదలండి · ఒకేసారి 20 వరకు</p>
+    </div>
+    <div class="queue" id="queue" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="g-title">
+    <div class="gallery-head">
+      <h2 class="h2" id="g-title"><span class="en">The photo wall</span><span class="te" lang="te">ఫోటో వాల్</span></h2>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <p class="en" style="font-family:var(--f-script);font-size:40px;color:var(--green-800);margin:0">Be the first!</p>
+      <p class="te" lang="te" style="font-size:24px;color:var(--green-800);margin:0">మొదటి ఫోటో మీదే కావాలి!</p>
+      <p class="en">Photos shared by guests will appear here.</p>
+      <p class="te" lang="te">అతిథులు పంచుకున్న ఫోటోలు ఇక్కడ కనిపిస్తాయి.</p>
+    </div>
+  </section>
+
+  <section class="sec notify-wrap" id="notify">
+    <img class="divider" src="assets/kolam-band.svg" alt="" style="margin-bottom:60px">
+    <p class="eyebrow en">Official photos</p>
+    <p class="eyebrow te" lang="te">అధికారిక ఫోటోలు</p>
+    <h2 class="h2 en">Want the photographer’s album?</h2>
+    <h2 class="h2 te" lang="te">ఫోటోగ్రాఫర్ ఆల్బమ్ కావాలా?</h2>
+    <p class="lede en">Leave your email or phone number and we’ll let you know as soon as it’s ready.</p>
+    <p class="lede te" lang="te">మీ ఈమెయిల్ లేదా ఫోన్ నంబర్ ఇవ్వండి — సిద్ధమైన వెంటనే తెలియజేస్తాం.</p>
+    <form class="notify-card" id="notifyForm" novalidate>
+      <div class="field">
+        <label for="nf-name"><span class="en">Your name (optional)</span><span class="te" lang="te">మీ పేరు (ఐచ్ఛికం)</span></label>
+        <input class="input" id="nf-name" name="name" autocomplete="name" maxlength="80" data-ph-en="e.g. Lakshmi" data-ph-te="ఉదా. లక్ష్మి" placeholder="e.g. Lakshmi">
+      </div>
+      <div class="field">
+        <label for="nf-contact"><span class="en">Email or phone</span><span class="te" lang="te">ఈమెయిల్ లేదా ఫోన్</span></label>
+        <input class="input" id="nf-contact" name="contact" required maxlength="120" autocomplete="email" data-ph-en="you@example.com or +91 98…" data-ph-te="ఈమెయిల్ లేదా +91 98…" placeholder="you@example.com or +91 98…">
+      </div>
+      <button class="btn" type="submit"><span class="en">Notify me</span><span class="te" lang="te">నాకు తెలియజేయండి</span></button>
+      <p class="form-note en" style="margin:0">We’ll only use this to share the photos with you.</p>
+      <p class="form-note te" lang="te" style="margin:0">ఫోటోలు పంపడానికి మాత్రమే ఉపయోగిస్తాం.</p>
+      <p class="status" role="status" aria-live="polite" style="margin:0"></p>
+    </form>
+  </section>
+  <footer>#ForeVVer · 16 December 2026</footer>
+</main>
+
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+  <div class="lb-inner"><img id="lbImg" alt=""></div>
+  <p class="cap"><span id="lbCap"></span><a id="lbDl" target="_blank" rel="noopener"><span class="en">Download</span><span class="te" lang="te">డౌన్‌లోడ్</span></a></p>
+  <button class="x" type="button" id="lbX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="prev" type="button" id="lbPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+  <button class="next" type="button" id="lbNext" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+</dialog>
+
+<script>
+(function () {
+  var grid = document.getElementById('grid'), empty = document.getElementById('empty'), countEl = document.getElementById('count');
+  var queue = document.getElementById('queue'), input = document.getElementById('files'), drop = document.getElementById('drop');
+  var guest = document.getElementById('guest');
+  var photos = [];          // {id?, src, full, by, dl}
+  var shown = {};           // id -> true
+  guest.value = VV.store.get('vv-guest') || '';
+  guest.addEventListener('change', function () { VV.store.set('vv-guest', guest.value.trim()); });
+  if (!VV.connected) document.getElementById('previewBanner').hidden = false;
+
+  function driveSrc(id, w) { return 'https://lh3.googleusercontent.com/d/' + id + '=w' + w; }
+  function driveThumb(id, w) { return 'https://drive.google.com/thumbnail?id=' + id + '&sz=w' + w; }
+
+  function renderCount() {
+    countEl.textContent = photos.length ? VV.t(photos.length + (photos.length === 1 ? ' PHOTO' : ' PHOTOS'), photos.length + ' ఫోటోలు') : '';
+    empty.hidden = photos.length > 0;
+  }
+  VV.onLang(renderCount);
+
+  function addTile(p, atStart) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'tile';
+    var img = document.createElement('img');
+    img.loading = 'lazy'; img.decoding = 'async';
+    img.alt = p.by ? VV.t('Photo shared by ' + p.by, p.by + ' పంచుకున్న ఫోటో') : VV.t('Guest photo', 'అతిథి ఫోటో');
+    img.src = p.src;
+    if (p.id) img.onerror = function () { if (!img.dataset.fb) { img.dataset.fb = 1; img.src = driveThumb(p.id, 800); } };
+    b.appendChild(img);
+    if (p.by) { var s = document.createElement('span'); s.className = 'by'; s.textContent = p.by; b.appendChild(s); }
+    b.addEventListener('click', function () { openLb(photos.indexOf(p)); });
+    if (atStart && grid.firstChild) grid.insertBefore(b, grid.firstChild); else grid.appendChild(b);
+  }
+
+  function load() {
+    if (!VV.connected) { renderCount(); return; }
+    VV.get({ action: 'list' }).then(function (res) {
+      if (!res || !res.ok) return;
+      var fresh = res.photos.filter(function (x) { return !shown[x.id]; });
+      if (!photos.length) {
+        res.photos.forEach(function (x) {
+          shown[x.id] = true;
+          var p = { id: x.id, src: driveSrc(x.id, 900), full: driveSrc(x.id, 2000), by: x.name || '', dl: 'https://drive.google.com/uc?export=download&id=' + x.id };
+          photos.push(p); addTile(p);
+        });
+      } else {
+        fresh.reverse().forEach(function (x) {
+          shown[x.id] = true;
+          var p = { id: x.id, src: driveSrc(x.id, 900), full: driveSrc(x.id, 2000), by: x.name || '', dl: 'https://drive.google.com/uc?export=download&id=' + x.id };
+          photos.unshift(p); addTile(p, true);
+        });
+      }
+      renderCount();
+    }).catch(function () { renderCount(); });
+  }
+
+  /* ---------- upload ---------- */
+  function compress(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file), img = new Image();
+      img.onload = function () {
+        var max = 2048, w = img.naturalWidth, h = img.naturalHeight, s = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b) { b ? resolve(b) : reject(new Error('encode')); }, 'image/jpeg', 0.86);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('decode')); };
+      img.src = url;
+    });
+  }
+  function toBase64(blob) {
+    return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(String(r.result).split(',')[1]); }; r.onerror = rej; r.readAsDataURL(blob); });
+  }
+  function queueItem(file) {
+    var row = document.createElement('div'); row.className = 'qi';
+    var im = document.createElement('img'); im.alt = ''; im.src = URL.createObjectURL(file);
+    var bar = document.createElement('div'); bar.className = 'bar'; bar.innerHTML = '<i></i>';
+    var st = document.createElement('span'); st.className = 'st'; st.textContent = VV.t('Waiting', 'వేచి ఉంది');
+    row.append(im, bar, st); queue.appendChild(row);
+    return { row: row, bar: bar.firstChild, st: st, preview: im.src };
+  }
+  function handle(files) {
+    var list = Array.prototype.filter.call(files, function (f) { return /^image\//.test(f.type) || /\.(heic|heif)$/i.test(f.name); }).slice(0, 20);
+    if (!list.length) return;
+    var who = guest.value.trim(); VV.store.set('vv-guest', who);
+    var items = list.map(function (f) { return { f: f, ui: queueItem(f) }; });
+    var chain = Promise.resolve();
+    items.forEach(function (it) {
+      chain = chain.then(function () {
+        it.ui.st.textContent = VV.t('Preparing', 'సిద్ధం చేస్తోంది'); it.ui.bar.style.width = '25%';
+        return compress(it.f).then(function (blob) {
+          if (!VV.connected) {
+            it.ui.bar.style.width = '100%'; it.ui.row.classList.add('done'); it.ui.st.textContent = VV.t('Preview only', 'ప్రివ్యూ మాత్రమే');
+            var p = { src: URL.createObjectURL(blob), full: URL.createObjectURL(blob), by: who, dl: '' };
+            photos.unshift(p); addTile(p, true); renderCount(); return;
+          }
+          it.ui.st.textContent = VV.t('Uploading', 'అప్‌లోడ్ అవుతోంది'); it.ui.bar.style.width = '60%';
+          return toBase64(blob).then(function (data) {
+            return VV.post({ action: 'upload', guest: who, mime: 'image/jpeg', name: it.f.name, data: data });
+          }).then(function (res) {
+            if (!res || !res.ok) throw new Error(res && res.error);
+            it.ui.bar.style.width = '100%'; it.ui.row.classList.add('done'); it.ui.st.textContent = VV.t('Shared ✓', 'పంచుకున్నారు ✓');
+            shown[res.id] = true;
+            var p = { id: res.id, src: URL.createObjectURL(blob), full: URL.createObjectURL(blob), by: who, dl: 'https://drive.google.com/uc?export=download&id=' + res.id };
+            photos.unshift(p); addTile(p, true); renderCount();
+          });
+        }).catch(function () {
+          it.ui.row.classList.add('err'); it.ui.st.textContent = VV.t('Couldn’t upload', 'అప్‌లోడ్ కాలేదు');
+        });
+      });
+    });
+    chain.then(function () { input.value = ''; setTimeout(function () { queue.querySelectorAll('.qi.done').forEach(function (r) { r.remove(); }); }, 6000); });
+  }
+  input.addEventListener('change', function () { handle(input.files); });
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('over'); }); });
+  drop.addEventListener('drop', function (e) { handle(e.dataTransfer.files); });
+
+  /* ---------- lightbox ---------- */
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap'), lbDl = document.getElementById('lbDl'), cur = 0;
+  function show(i) {
+    if (!photos.length) return;
+    cur = (i + photos.length) % photos.length; var p = photos[cur];
+    lbImg.src = p.full; lbImg.alt = p.by ? VV.t('Photo shared by ' + p.by, p.by + ' పంచుకున్న ఫోటో') : '';
+    lbCap.textContent = p.by ? VV.t('Shared by ' + p.by, p.by + ' పంచుకున్నారు') : '';
+    lbDl.hidden = !p.dl; if (p.dl) lbDl.href = p.dl;
+  }
+  function openLb(i) { show(i); if (lb.showModal) lb.showModal(); else lb.setAttribute('open', ''); }
+  document.getElementById('lbX').addEventListener('click', function () { lb.close(); });
+  document.getElementById('lbPrev').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('lbNext').addEventListener('click', function () { show(cur + 1); });
+  lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+  var sx = 0; lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) { var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); });
+
+  VV.bindNotify(document.getElementById('notifyForm'));
+  load();
+  setInterval(function () { if (!document.hidden) load(); }, 40000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+})();
+</script>
+</body>
+</html>
