@@ -8,7 +8,7 @@ window.INVITE_CONFIG = {
   photoWallUrl: "",
 
   // 2) The couple artwork shown when the curtain opens.
-  coupleImage: "couple.jpg",
+  coupleImage: "couple.jpg?v=5",
 
   // 3) Optional venue photos for the Venue chapter (photos you own or have permission to use).
   //    Upload the files next to index.html and list them, e.g.

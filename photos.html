@@ -13,13 +13,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@400;500&family=Pinyon+Script&family=Tiro+Telugu:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
-<script src="config.js"></script>
-<script src="shared.js"></script>
+<link rel="stylesheet" href="site.css?v=5">
+<script src="config.js?v=5"></script>
+<script src="shared.js?v=5"></script>
 <style>
   body{background:#F6EFE3}
-  .page{max-width:1080px;padding-top:40px}
+  .page{max-width:1080px;padding-top:72px}
   .upload,.empty,.notify-card{background:rgba(255,254,251,.9)}
+  .soon{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:6px 6px 2px;color:var(--green-800)}
+  .soon svg{width:34px;height:34px;color:var(--green-600)}
+  .soon p{margin:0;font-size:19px;line-height:1.5}.soon p.te{font-size:16px;line-height:1.8}
+  .upload.off #up-title,.upload.off .field,.upload.off .drop,.upload.off .queue{display:none}
   .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;padding-right:150px;min-height:72px}
   .back{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--green-800);text-decoration:none;font-family:var(--f-sans);font-size:14px;letter-spacing:.06em}
   .back svg{width:18px;height:18px}
@@ -104,9 +108,10 @@
   </header>
 
   <section class="upload" aria-labelledby="up-title">
-    <div id="previewBanner" class="preview-banner" hidden>
-      <span class="en">Preview mode — the photo wall isn’t connected yet, so photos only show on this device. (See README.md, step 2.)</span>
-      <span class="te" lang="te">ప్రివ్యూ మోడ్ — ఇంకా కనెక్ట్ చేయలేదు, కాబట్టి ఫోటోలు ఈ పరికరంలో మాత్రమే కనిపిస్తాయి.</span>
+    <div id="previewBanner" class="soon" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8.5 7l1.5-3h4l1.5 3"/></svg>
+      <p class="en">The photo wall opens on the day of the engagement. Come back on <b>16 December</b> to add your photos!</p>
+      <p class="te" lang="te">ఫోటో వాల్ నిశ్చితార్థం రోజున తెరుచుకుంటుంది. <b>16 డిసెంబర్</b>న మీ ఫోటోలు చేర్చడానికి మళ్ళీ రండి!</p>
     </div>
     <h2 class="eyebrow" id="up-title" style="text-align:center;margin:0"><span class="en">Add your photos</span><span class="te" lang="te">మీ ఫోటోలు చేర్చండి</span></h2>
     <div class="field" style="margin-top:18px">
@@ -180,7 +185,7 @@
   var shown = {};           // id -> true
   guest.value = VV.store.get('vv-guest') || '';
   guest.addEventListener('change', function () { VV.store.set('vv-guest', guest.value.trim()); });
-  if (!VV.connected) document.getElementById('previewBanner').hidden = false;
+  if (!VV.connected) { document.getElementById('previewBanner').hidden = false; document.querySelector('.upload').classList.add('off'); }
 
   function driveSrc(id, w) { return 'https://lh3.googleusercontent.com/d/' + id + '=w' + w; }
   function driveThumb(id, w) { return 'https://drive.google.com/thumbnail?id=' + id + '&sz=w' + w; }

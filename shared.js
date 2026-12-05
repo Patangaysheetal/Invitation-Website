@@ -71,7 +71,7 @@
         return;
       }
       if (!VV.connected) {
-        say('Preview mode: the photo wall isn’t connected yet, so this wasn’t saved.', 'ప్రివ్యూ మోడ్: ఇంకా కనెక్ట్ చేయలేదు, కాబట్టి ఇది సేవ్ కాలేదు.', true);
+        say('Almost ready! Sign-ups open in a day or two — please try again then.', 'త్వరలో సిద్ధం! ఒకటి రెండు రోజుల్లో మళ్ళీ ప్రయత్నించండి.', true);
         return;
       }
       btn.disabled = true;

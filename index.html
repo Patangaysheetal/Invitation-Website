@@ -15,9 +15,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@400;500&family=Pinyon+Script&family=Tiro+Telugu:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
-<script src="config.js"></script>
-<script src="shared.js"></script>
+<link rel="stylesheet" href="site.css?v=5">
+<script src="config.js?v=5"></script>
+<script src="shared.js?v=5"></script>
 <style>
   html,body{height:100%;overflow:hidden}
   body{background:#F6EFE3}
@@ -127,6 +127,13 @@
   @media (max-width:380px){.dock button{width:46px}.dock small{font-size:9px}}
   @media (min-width:700px){.dock button{width:68px}}
 
+  .more-cue{position:fixed;left:50%;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 74px);z-index:39;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 16px 0 12px;
+    border:0;border-radius:999px;cursor:pointer;color:var(--green-800);font-family:var(--f-sans);font-size:12px;font-weight:500;letter-spacing:.1em;
+    transform:translate(-50%,10px);opacity:0;pointer-events:none;transition:opacity .5s var(--ease-silk),transform .5s var(--ease-silk)}
+  .more-cue .te{font-size:14px;font-weight:400}
+  .more-cue svg{width:18px;height:18px;animation:nudge 1.6s ease-in-out infinite}
+  .more-cue.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  body.intro-on .more-cue{opacity:0 !important;pointer-events:none !important}
   .arrow{position:fixed;top:50%;z-index:35;width:54px;height:54px;margin-top:-27px;border-radius:50%;border:0;cursor:pointer;display:none;place-items:center;color:var(--green-800);transition:opacity .4s,transform .4s var(--ease-silk)}
   .arrow svg{width:22px;height:22px}
   .arrow:hover{transform:scale(1.06)}
@@ -195,8 +202,10 @@
     .portrait{width:min(360px,30vw)}
     .lockup .v{font-size:190px}.lockup .t,.lockup .b{font-size:64px}
     .s1-text{display:flex;flex-direction:column;align-items:center}
+  .s6a,.s7a,.s7b{display:flex;flex-direction:column;align-items:center;width:100%}
   }
   .s1-text{display:flex;flex-direction:column;align-items:center}
+  .s6a,.s7a,.s7b{display:flex;flex-direction:column;align-items:center;width:100%}
 
   /* --- 2 · blessing (diya) --- */
   .s2{padding:30px 14px 26px}
@@ -382,6 +391,49 @@
   .replay{margin-top:6px;min-height:44px;padding:0 14px;border:0;background:transparent;cursor:pointer;color:var(--green-800);font-style:italic;font-size:17px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--beige-2)}
   .replay.te{font-style:normal;font-size:15px}
 
+  /* ================= DESKTOP / LAPTOP LAYOUTS ================= */
+  @media (min-width:900px){
+    .scene{padding:92px 110px 116px}
+    .portrait{width:min(360px,30vw,calc((100vh - 230px) * .75))}
+    #date[data-revealed] .s4,#venue[data-revealed] .s5{display:grid;grid-template-columns:minmax(0,380px) minmax(0,400px);column-gap:56px;align-items:center;justify-content:center;max-width:none}
+    #date[data-revealed] .s4 > .eyebrow,#date[data-revealed] .s4 > .h2,#venue[data-revealed] .s5 > .eyebrow,#venue[data-revealed] .s5 > .venue-name{grid-column:1 / -1}
+    #date[data-revealed] .scratch{width:100%;margin-top:12px}
+    #venue[data-revealed] .route{width:100%}
+    #date[data-revealed] .post .countdown{margin-top:0}
+    .s6{display:grid;grid-template-columns:minmax(0,380px) 420px;column-gap:64px;align-items:center;justify-content:center;max-width:none}
+    .s6a{grid-column:1;grid-row:1}
+    .s6 .post{grid-column:1;grid-row:2}
+    .s6 .envelope{grid-column:2;grid-row:1 / span 2;width:420px;margin-top:206px}
+    .s6 .letter{height:200px;padding:16px 16px 12px;gap:6px}
+    .s6 .who-row{display:grid;grid-template-columns:1fr auto;grid-template-areas:'n acts' 'ph acts';align-items:center;column-gap:10px;text-align:left;padding:8px 2px 4px}
+    .s6 .who-row .n{grid-area:n;font-size:20px;white-space:nowrap}.s6 .who-row .btn{padding:0 14px}.s6 .who-row .ph{grid-area:ph;white-space:nowrap}.s6 .who-row .acts{grid-area:acts}
+    .s6 .who-row .acts{margin-top:0}
+    .s6 .envelope{margin-top:150px}
+    #help[data-revealed] .letter{transform:translateY(-146px) scale(1)}
+    .s7{flex-direction:row;align-items:center;justify-content:center;gap:64px;max-width:1000px}
+    .s7a{max-width:460px}.s7b{max-width:420px}
+  }
+  @media (min-width:900px) and (max-height:820px){
+    .scene{padding:84px 100px 108px}
+    .scene .h2{font-size:clamp(28px,5vh,40px)}
+    .scene .eyebrow{margin-bottom:4px}
+    .diya{width:140px;height:133px}
+    .bwrap .s2{padding:22px 26px}
+    .bwrap .s2 .shloka{font-size:16px;margin-top:6px}
+    .big-te{font-size:19px}
+    .bwrap .fam .fcard{width:min(200px,26vh)}
+    .face{padding:12px 10px}
+    .face .nm{font-size:clamp(32px,5.4vh,44px)}
+    .face .par{font-size:15px}
+    .invite-line{margin-top:14px;font-size:16px}
+    .next-btn{margin-top:14px}
+    .scratch{height:190px}
+    .su-date b{font-size:72px}
+    .route{width:min(340px,100%)}
+    .lockup .v{font-size:min(190px,24vh)}.lockup .t,.lockup .b{font-size:min(64px,8vh)}
+    .polaroids{height:132px}.pol{width:96px}
+  }
+
   /* ================= DETAILS SHEET ================= */
   dialog.sheet{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:560px;max-height:88vh;padding:0;border:0;border-radius:28px 28px 0 0;background:#FBF8F2;color:var(--ink);
     box-shadow:0 -20px 60px rgba(47,74,53,.25);overflow:hidden}
@@ -472,7 +524,7 @@
   <section class="scene" id="couple" data-fx="0" data-fy="6" data-fr="0" data-fs="0.94" aria-label="Varsha and Vinay">
     <div class="scene-inner s1">
       <div class="portrait" id="portrait" title="Tap for a shower of petals">
-        <div class="frame-in"><img class="art" data-couple src="couple.jpg" alt="Illustration of Varsha and Vinay holding hands under a jasmine mandap"><span class="shine"></span></div>
+        <div class="frame-in"><img class="art" data-couple src="couple.jpg?v=5" alt="Illustration of Varsha and Vinay holding hands under a jasmine mandap"><span class="shine"></span></div>
         <img class="fl a" src="florals-left.svg" alt="" aria-hidden="true">
         <img class="fl b" src="florals-right.svg" alt="" aria-hidden="true">
       </div>
@@ -640,8 +692,8 @@
         <button class="btn soft go" type="button" data-show><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg><span class="en">Show me the way</span><span class="te" lang="te">దారి చూపించండి</span></button>
       </div>
       <div class="post">
-        <p class="addr en">9774+HQ, Road, near Chilkoor, Moinabad, Peddamangalaram,<br>Hyderabad, Telangana 501504, India</p>
-        <p class="addr te" lang="te">9774+HQ, రోడ్, చిలుకూరు దగ్గర, మొయినాబాద్, పెద్దమంగళారం,<br>హైదరాబాద్, తెలంగాణ 501504, భారతదేశం</p>
+        <p class="addr en">9774+HQ, Road, near Chilkoor, Moinabad, Peddamangalaram, Hyderabad, Telangana 501504, India</p>
+        <p class="addr te" lang="te">9774+HQ, రోడ్, చిలుకూరు దగ్గర, మొయినాబాద్, పెద్దమంగళారం, హైదరాబాద్, తెలంగాణ 501504, భారతదేశం</p>
         <div class="vstrip" id="vstrip"></div>
         <div class="btn-row">
           <a class="btn" href="https://maps.google.com/?cid=5725227086800251399" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>Google Maps</a>
@@ -659,12 +711,14 @@
   <!-- 6 · HELP -->
   <section class="scene" id="help" data-fx="0" data-fy="60" data-fr="0" data-fs="0.9" aria-label="Need any help">
     <div class="scene-inner s6">
-      <p class="eyebrow en">We’re here for you</p>
-      <p class="eyebrow te" lang="te">మీ కోసం మేమున్నాం</p>
-      <h2 class="h2 en">Need any help?</h2>
-      <h2 class="h2 te" lang="te">ఏదైనా సహాయం కావాలా?</h2>
-      <p class="lede en">Directions, timings or anything else — just reach out.</p>
-      <p class="lede te" lang="te">దారి, సమయం లేదా మరేదైనా — మమ్మల్ని సంప్రదించండి.</p>
+      <div class="s6a">
+        <p class="eyebrow en">We’re here for you</p>
+        <p class="eyebrow te" lang="te">మీ కోసం మేమున్నాం</p>
+        <h2 class="h2 en">Need any help?</h2>
+        <h2 class="h2 te" lang="te">ఏదైనా సహాయం కావాలా?</h2>
+        <p class="lede en">Directions, timings or anything else — just reach out.</p>
+        <p class="lede te" lang="te">దారి, సమయం లేదా మరేదైనా — మమ్మల్ని సంప్రదించండి.</p>
+      </div>
       <div class="envelope" id="envelope">
         <div class="env-back"></div>
         <div class="letter">
@@ -698,6 +752,7 @@
   <!-- 7 · MOMENTS -->
   <section class="scene" id="photos" data-fx="-40" data-fy="40" data-fr="-5" aria-label="Photos">
     <div class="scene-inner s7">
+      <div class="s7a">
       <p class="eyebrow" style="text-transform:none;letter-spacing:.2em">#ForeVVer</p>
       <h2 class="h2 en">Share your moments</h2>
       <h2 class="h2 te" lang="te">మీ క్షణాలను పంచుకోండి</h2>
@@ -736,6 +791,8 @@
       <p class="lede te" lang="te">వేడుకలో మీరు తీసిన ఫోటోలను మా లైవ్ ఫోటో వాల్‌కి చేర్చండి — వేడుకకు వచ్చిన అందరూ వెంటనే చూడగలరు.</p>
       <a class="btn" href="photos.html" style="margin-top:16px"><span class="en">Open the photo wall</span><span class="te" lang="te">ఫోటో వాల్ తెరవండి</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="s7b">
       <form class="notify-mini panel" id="notifyForm" novalidate>
         <label for="nf-contact"><span class="en">Get a message when the official photos are ready</span><span class="te" lang="te">అధికారిక ఫోటోలు సిద్ధమైనప్పుడు మీకు తెలియజేస్తాం</span></label>
         <input type="hidden" name="name" value="">
@@ -749,12 +806,15 @@
       <p class="families te" lang="te">ప్రేమతో, పతంగే &amp; బొబ్బరి కుటుంబాలు</p>
       <button class="replay en" id="replay" type="button">Watch the opening again</button>
       <button class="replay te" lang="te" id="replayTe" type="button">మళ్ళీ మొదటి నుండి చూడండి</button>
+      </div>
     </div>
   </section>
 </main>
 
 <button class="arrow prev glass" id="prev" type="button" aria-label="Previous chapter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
 <button class="arrow next glass" id="next" type="button" aria-label="Next chapter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+
+<button class="more-cue glass" id="more" type="button" aria-label="Scroll down for more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span class="en">More below</span><span class="te" lang="te">కిందకు</span></button>
 
 <nav class="dock glass" aria-label="Chapters">
   <button type="button" data-to="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/><path d="M7.5 6.5L9 8.5l1.5-2M13.5 6.5L15 8.5l1.5-2"/></svg><small class="en">Couple</small><small class="te" lang="te">జంట</small></button>
@@ -828,7 +888,7 @@
     for (let i = 0; i <= n; i++) {
       const x = (i + 0.5) * (w / (n + 1)), mid = Math.abs(x - w / 2) / (w / 2);
       const s = document.createElement('span'); s.className = 'tstrand';
-      s.style.left = x + 'px'; s.style.height = Math.round((24 + 70 * mid + Math.random() * 30) / 8) * 8 + 'px';
+      s.style.left = x + 'px'; s.style.height = Math.round((18 + 44 * mid + Math.random() * 18) / 8) * 8 + 'px';
       s.style.setProperty('--c', cols[i % cols.length]); s.style.setProperty('--dur', (5 + Math.random() * 3).toFixed(1) + 's'); s.style.setProperty('--del', (-Math.random() * 6).toFixed(1) + 's');
       box.appendChild(s);
     }
@@ -930,6 +990,7 @@
     $('#prev').disabled = n === 0; $('#next').disabled = n === scenes.length - 1;
     if (!opts || !opts.noHash) history.replaceState(null, '', '#' + ids[n]);
     if (ids[n] === 'date') setTimeout(paintFoil, 60);
+    setTimeout(updateMore, 1500);
   }
   scenes.forEach(s => s.setAttribute('aria-hidden', 'true'));
   dockBtns.forEach(b => b.addEventListener('click', () => go(+b.dataset.to)));
@@ -1069,6 +1130,23 @@
   $$('[data-sheet-go]').forEach(b => b.addEventListener('click', () => { sheet.close(); go(+b.dataset.sheetGo); setTimeout(() => $('#nf-contact').focus({ preventScroll: true }), 900); }));
 
   VV.bindNotify($('#notifyForm'));
+
+  /* ---------- "more below" cue ---------- */
+  const more = $('#more');
+  function updateMore() {
+    const sc = scenes[cur]; if (!sc) { more.classList.remove('show'); return; }
+    more.classList.toggle('show', sc.scrollHeight - sc.clientHeight - sc.scrollTop > 28);
+  }
+  scenes.forEach(sc => sc.addEventListener('scroll', updateMore, { passive: true }));
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver(() => updateMore()); scenes.forEach(sc => ro.observe(sc.firstElementChild)); }
+  more.addEventListener('click', () => { const sc = scenes[cur]; sc && sc.scrollBy({ top: sc.clientHeight * 0.6, behavior: reduce ? 'auto' : 'smooth' }); });
+  VV.onLang(() => setTimeout(updateMore, 50));
+
+  /* ---------- pictures: retry once if a cached copy fails ---------- */
+  $$('img').forEach(img => img.addEventListener('error', () => {
+    if (img.dataset.retried) return; img.dataset.retried = '1';
+    const u = img.getAttribute('src') || ''; img.src = u + (u.includes('?') ? '&' : '?') + 'r=' + Date.now();
+  }));
 
   /* ---------- open the curtain ---------- */
   let opened = false;
