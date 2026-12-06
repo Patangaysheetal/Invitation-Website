@@ -1,4 +1,4 @@
-/* Varsha & Vinay — shared helpers (language, storage, photo-wall API, notify form) */
+/* Vinay & Varsha — shared helpers (language, storage, photo-wall API, notify form) */
 (function () {
   var CFG = window.INVITE_CONFIG || {};
   var API = String(CFG.photoWallUrl || '').trim();

@@ -1,14 +1,14 @@
-# Varsha & Vinay — engagement invitation website
+# Vinay & Varsha — engagement invitation website
 
 **What's in this folder**
 
 | File | What it is |
 |---|---|
-| `index.html` | The invitation. Guests pull a string to part the jasmine curtain, then swipe through 6 chapters, each with its own small reveal: Couple, Blessing (light the diya, then tap the rings to reveal the couple and both families), Date (scratch the gold), Venue (draw the route), Help (open the envelope) and Photos. The dock at the bottom jumps to any chapter, and **Quick info** (top left) shows the date, venue and contacts on one sheet. EN / తెలుగు switch at the top. |
+| `index.html` | The invitation. Guests pull a string to part the jasmine curtain, then swipe through 6 chapters, each with its own small reveal: Couple (tap their names for a shower of flowers), Blessing (opens by itself: flowers shower on Vinayakudu, then the couple and both families appear), Date (two taps on the gold open the card), Venue (the route draws itself), Help (the envelope opens itself) and Photos. The dock at the bottom jumps to any chapter, and **Quick info** (top left) shows the date, venue and contacts on one sheet. EN / తెలుగు switch at the top. |
 | `photos.html` | The live photo wall. Guests upload photos and everyone sees them. It also has the "notify me when the official photos are ready" form. |
-| `config.js` | **The only file you normally edit.** The photo-wall link, the couple artwork, optional venue photos and the site link. |
+| `config.js` | **The only file you normally edit.** The photo-wall link and the site link. |
 | `Code.gs` | The free backend (Google Drive + Google Sheets) for the photo wall and the notify list. It goes into Google Apps Script, not into the website (it's harmless on GitHub too). |
-| everything else | Pictures, styles and shared code. Your artwork is `couple.jpg`. |
+| everything else | Pictures, styles and shared code. |
 
 All files sit side by side in one folder (no sub-folders), so uploading to GitHub can't break anything.
 
@@ -30,11 +30,11 @@ The WhatsApp/iMessage link preview card (`og-image.jpg`) is already pointed at t
 
 Use a **personal Gmail account**. Some work/school accounts block public sharing.
 
-1. Go to **script.google.com** → **New project**. Delete the sample code, paste everything from `Code.gs`, and click **Save** (name it "Varsha Vinay photo wall").
+1. Go to **script.google.com** → **New project**. Delete the sample code, paste everything from `Code.gs`, and click **Save** (name it "Vinay Varsha photo wall").
 2. In the toolbar choose the function **`setup`** and click **Run**. Google asks for permission: **Review permissions** → choose your account → *Advanced* → **Go to … (unsafe)** → **Allow**.
    (It says "unsafe" only because it's your own unpublished script.) This creates:
-   - a Drive folder **"Varsha & Vinay — Guest Photos (#ForeVVer)"**, where every uploaded photo lands
-   - a Google Sheet **"Varsha & Vinay — Official photo notifications"**, where sign-ups land
+   - a Drive folder **"Vinay & Varsha — Guest Photos (#ForeVVer)"**, where every uploaded photo lands
+   - a Google Sheet **"Vinay & Varsha — Official photo notifications"**, where sign-ups land
 3. Click **Deploy → New deployment** → gear icon → **Web app**.
    - *Execute as:* **Me** · *Who has access:* **Anyone** → **Deploy**.
 4. Copy the **Web app URL** (it starts with `https://script.google.com/macros/s/…/exec`).
@@ -50,10 +50,7 @@ That's it. Open `photos.html` on your phone, upload a test photo, and it should 
 
 ## 3 · Pictures
 
-- **Couple artwork:** it's `couple.jpg`. To change it, upload a new picture with the same name.
-- **Venue photos (optional):** only use photos you took or that the venue has OK'd. Upload them next to `index.html` (e.g. `venue-1.jpg`) and list them in `config.js`:
-  `venuePhotos: ["venue-1.jpg", "venue-2.jpg"],`
-  They appear as a swipeable strip in the Venue chapter. The "Venue photos" button always opens the Google Maps listing's own gallery.
+- **Couple chapter:** there's no artwork — guests tap Vinay and Varsha's names for a shower of flowers.
 
 ## Good to know
 

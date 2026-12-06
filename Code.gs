@@ -1,5 +1,5 @@
 /**
- * Varsha & Vinay — photo wall + "notify me" backend (Google Apps Script)
+ * Vinay & Varsha — photo wall + "notify me" backend (Google Apps Script)
  *
  * What it does
  *  • Saves guest photos into a Google Drive folder in YOUR account, shared "anyone with the link can view"
@@ -11,8 +11,8 @@
  * run setup() once, then Deploy → New deployment → Web app (Execute as: Me, Who has access: Anyone).
  */
 
-var FOLDER_NAME = 'Varsha & Vinay — Guest Photos (#ForeVVer)';
-var SHEET_NAME  = 'Varsha & Vinay — Official photo notifications';
+var FOLDER_NAME = 'Vinay & Varsha — Guest Photos (#ForeVVer)';
+var SHEET_NAME  = 'Vinay & Varsha — Official photo notifications';
 var MAX_BYTES   = 15 * 1024 * 1024;           // 15 MB per photo (the site sends ~0.5–1.5 MB)
 var ALLOWED     = ['image/jpeg', 'image/png', 'image/webp'];
 
@@ -38,7 +38,7 @@ function doGet(e) {
     out.sort(function (a, b) { return b.t - a.t; });
     return json_({ ok: true, photos: out.slice(0, 1000) });
   }
-  return json_({ ok: true, hello: 'Varsha & Vinay photo wall' });
+  return json_({ ok: true, hello: 'Vinay & Varsha photo wall' });
 }
 
 function doPost(e) {
