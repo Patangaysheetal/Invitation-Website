@@ -99,3 +99,13 @@
     els.forEach(function (el) { io.observe(el); });
   };
 })();
+
+/* Home-screen app: register the helper that keeps a copy for weak signal.
+   Only on the real site (https), never inside a preview frame. */
+(function () {
+  try {
+    if (!('serviceWorker' in navigator) || window.self !== window.top) return;
+    if (location.protocol !== 'https:' && location.hostname !== 'localhost') return;
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  } catch (e) {}
+})();
